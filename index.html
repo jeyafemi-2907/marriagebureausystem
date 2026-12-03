@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!-- MatrimonyHub - Marriage Bureau System | Task WD-MAT-004 | Frontend only (HTML, CSS, JS) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MatrimonyHub - Marriage Bureau System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== Login / Register (bureau staff) ===== -->
+<div id="auth" class="auth">
+  <div class="auth-box">
+    <div class="brand"><i class="fa-solid fa-ring"></i> MatrimonyHub</div>
+    <h1 id="authTitle">Staff sign in</h1>
+    <div id="authMsg" class="msg" role="alert"></div>
+    <div id="nameRow" class="hidden"><label for="authName">Full name</label><input id="authName" autocomplete="name"></div>
+    <label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email">
+    <label for="authPass">Password</label><input id="authPass" type="password" autocomplete="current-password">
+    <button id="authBtn" class="btn">Sign in</button>
+    <p class="muted"><span id="authSwitchText">New staff member?</span> <a href="#" id="authSwitch">Create an account</a></p>
+    <p class="muted small">Demo login: staff@matrimonyhub.com / staff123</p>
+  </div>
+</div>
+
+<nav class="sidebar" id="sidebar" aria-label="Main">
+  <div class="brand"><i class="fa-solid fa-ring"></i> MatrimonyHub</div>
+  <ul class="nav-links">
+    <li><a href="#dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+    <li><a href="#clients"><i class="fa-solid fa-users"></i> Clients</a></li>
+    <li><a href="#register-client"><i class="fa-solid fa-user-plus"></i> Register client</a></li>
+    <li><a href="#matches"><i class="fa-solid fa-heart"></i> Matches</a></li>
+    <li><a href="#inquiries"><i class="fa-solid fa-inbox"></i> Inquiries</a></li>
+    <li><a href="#messages"><i class="fa-solid fa-comments"></i> Messages</a></li>
+    <li><a href="#success-stories"><i class="fa-solid fa-champagne-glasses"></i> Success stories</a></li>
+    <li><a href="#reports"><i class="fa-solid fa-chart-column"></i> Reports</a></li>
+  </ul>
+</nav>
+
+<div class="main">
+  <header class="top-bar">
+    <button id="menuBtn" class="icon-btn menu" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+    <h2 id="pageTitle">Dashboard</h2>
+    <div class="top-actions">
+      <button id="themeBtn" class="icon-btn" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      <span id="userName" class="user"></span>
+      <button id="logoutBtn" class="icon-btn" aria-label="Log out"><i class="fa-solid fa-right-from-bracket"></i></button>
+    </div>
+  </header>
+
+  <main class="content">
+    <section id="dashboard" class="page">
+      <div id="stats" class="grid stats"></div>
+      <div class="grid two">
+        <div class="card"><h3>Recently registered</h3><div id="recentClients" class="scroll"></div></div>
+        <div class="card"><h3>Latest matches</h3><div id="recentMatches" class="scroll"></div></div>
+      </div>
+    </section>
+
+    <section id="clients" class="page">
+      <div class="toolbar">
+        <input id="cSearch" type="search" placeholder="Search by name, occupation or city" aria-label="Search clients">
+        <select id="cGender" aria-label="Gender"></select>
+        <select id="cReligion" aria-label="Religion"></select>
+        <select id="cStatus" aria-label="Status"></select>
+      </div>
+      <div class="card scroll" id="clientTable"></div>
+    </section>
+
+    <section id="register-client" class="page">
+      <form class="card" id="regForm" novalidate>
+        <ol class="steps" id="stepBar"></ol>
+        <div id="stepFields" class="form-grid"></div>
+        <div class="dlg-actions"><button type="button" class="btn ghost" id="prevStep">Back</button><button type="submit" class="btn" id="nextStep">Next</button></div>
+      </form>
+    </section>
+
+    <section id="matches" class="page">
+      <div class="card">
+        <h3>Find matches</h3>
+        <div class="toolbar"><select id="matchClient" aria-label="Choose a client"></select><button class="btn" id="findMatches"><i class="fa-solid fa-wand-magic-sparkles"></i> Suggest matches</button></div>
+        <div id="suggestions"></div>
+      </div>
+      <div class="card scroll"><h3>Match tracker</h3><div id="matchTable"></div></div>
+    </section>
+
+    <section id="inquiries" class="page">
+      <div class="toolbar"><button class="btn" id="addInquiry"><i class="fa-solid fa-plus"></i> New inquiry</button></div>
+      <div class="card scroll" id="inquiryTable"></div>
+    </section>
+
+    <section id="messages" class="page">
+      <div class="chat card">
+        <div class="chat-list" id="chatList"></div>
+        <div class="chat-pane">
+          <div id="chatHead" class="chat-head"></div>
+          <div id="chatBody" class="chat-body" aria-live="polite"></div>
+          <div class="chat-send"><input id="chatInput" placeholder="Write a message to the client" aria-label="Message"><button class="btn" id="chatSend">Send</button><button class="btn ghost" id="chatSim" title="Simulate a reply from the client">Simulate reply</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="success-stories" class="page"><div id="storyGrid" class="grid two"></div></section>
+
+    <section id="reports" class="page">
+      <div class="toolbar"><button class="btn" id="csvBtn"><i class="fa-solid fa-file-csv"></i> Export clients CSV</button><button class="btn ghost" id="printBtn"><i class="fa-solid fa-print"></i> Print / Save PDF</button></div>
+      <div id="reportStats" class="grid stats"></div>
+      <div class="grid two">
+        <div class="card"><h3>By religion</h3><div id="repReligion"></div></div>
+        <div class="card"><h3>By status</h3><div id="repStatus"></div></div>
+        <div class="card"><h3>By education</h3><div id="repEdu"></div></div>
+        <div class="card"><h3>By age group</h3><div id="repAge"></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlg"><form method="dialog" id="dlgForm"><h3 id="dlgTitle"></h3><div id="dlgFields"></div>
+  <div class="dlg-actions"><button type="button" class="btn ghost" id="dlgCancel">Cancel</button><button class="btn">Save</button></div></form></dialog>
+<dialog id="profileDlg" class="wide"><div id="profileBody"></div><div class="dlg-actions"><button class="btn ghost" id="profileClose">Close</button></div></dialog>
+<div id="toast" class="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
